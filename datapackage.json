@@ -1,0 +1,379 @@
+{
+  "name": "polls-us-presidential",
+  "title": "US Presidential Polls: Trump Approval and the 2020 and 2024 Elections (FiveThirtyEight Archive)",
+  "description": "Donald Trump's approval averaged 41% across his first term and was above his disapproval only in his first 11 days. FiveThirtyEight's daily approval average for 2017-2021, every 2020 and 2024 general-election poll it collected (nearly 8,000 polls, national and by state), and the approval polls of Trump's second term to March 2025, archived after ABC News closed FiveThirtyEight.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0, the licence FiveThirtyEight used for its published data (github.com/fivethirtyeight/data); credit FiveThirtyEight"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FiveThirtyEight, Trump approval topline (projects.fivethirtyeight.com/trump-approval-data/approval_topline.csv), Wayback Machine raw copy of 6 March 2025",
+      "path": "https://web.archive.org/web/20250306012421id_/https://projects.fivethirtyeight.com/trump-approval-data/approval_topline.csv"
+    },
+    {
+      "title": "FiveThirtyEight, presidential general election polls, 2020 and 2024 (president_polls_historical.csv), Wayback Machine raw copy of 6 March 2025",
+      "path": "https://web.archive.org/web/20250306125403id_/https://projects.fivethirtyeight.com/polls-page/data/president_polls_historical.csv"
+    },
+    {
+      "title": "FiveThirtyEight, presidential approval polls (president_approval_polls.csv), Wayback Machine raw copy of 6 March 2025",
+      "path": "https://web.archive.org/web/20250306233405id_/https://projects.fivethirtyeight.com/polls-page/data/president_approval_polls.csv"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2025-03-06"
+  },
+  "resources": [
+    {
+      "name": "trump-approval-2017-2021",
+      "path": "data/trump-approval-2017-2021.csv",
+      "title": "Donald Trump's approval rating, FiveThirtyEight daily average, 2017-2021",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date",
+          "group"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Date of the estimate."
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "description": "Polls included: all polls, voters (registered and likely voters) or adults."
+          },
+          {
+            "name": "approve",
+            "type": "number",
+            "description": "Estimated share approving of the president's job performance, per cent."
+          },
+          {
+            "name": "approve_low",
+            "type": "number",
+            "description": "Lower end of FiveThirtyEight's uncertainty range for approval, per cent."
+          },
+          {
+            "name": "approve_high",
+            "type": "number",
+            "description": "Upper end of the range for approval, per cent."
+          },
+          {
+            "name": "disapprove",
+            "type": "number",
+            "description": "Estimated share disapproving, per cent."
+          },
+          {
+            "name": "disapprove_low",
+            "type": "number",
+            "description": "Lower end of the range for disapproval, per cent."
+          },
+          {
+            "name": "disapprove_high",
+            "type": "number",
+            "description": "Upper end of the range for disapproval, per cent."
+          }
+        ]
+      }
+    },
+    {
+      "name": "general-election-polls",
+      "path": "data/general-election-polls.csv",
+      "title": "Every 2020 and 2024 presidential general-election poll FiveThirtyEight collected, one row per candidate per question",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "question_id",
+          "candidate"
+        ],
+        "fields": [
+          {
+            "name": "cycle",
+            "type": "year",
+            "description": "Election year: 2020 or 2024."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State the poll covers, or National."
+          },
+          {
+            "name": "poll_id",
+            "type": "integer",
+            "description": "FiveThirtyEight's poll identifier; a poll can ask several questions."
+          },
+          {
+            "name": "question_id",
+            "type": "integer",
+            "description": "FiveThirtyEight's identifier for the question (one matchup, population or version)."
+          },
+          {
+            "name": "pollster",
+            "type": "string",
+            "description": "Polling firm."
+          },
+          {
+            "name": "sponsors",
+            "type": "string",
+            "description": "Who paid for the poll, if anyone."
+          },
+          {
+            "name": "methodology",
+            "type": "string",
+            "description": "How the poll was conducted (e.g. live phone, online panel)."
+          },
+          {
+            "name": "start_date",
+            "type": "date",
+            "description": "First day of fieldwork."
+          },
+          {
+            "name": "end_date",
+            "type": "date",
+            "description": "Last day of fieldwork."
+          },
+          {
+            "name": "sample_size",
+            "type": "integer",
+            "description": "Number of respondents."
+          },
+          {
+            "name": "population",
+            "type": "string",
+            "description": "Who was asked: likely voters, registered voters, voters or adults."
+          },
+          {
+            "name": "hypothetical",
+            "type": "string",
+            "description": "yes if the matchup was hypothetical, as flagged by FiveThirtyEight (e.g. before the nominees were known)."
+          },
+          {
+            "name": "internal",
+            "type": "string",
+            "description": "yes if the poll was an internal campaign poll."
+          },
+          {
+            "name": "partisan",
+            "type": "string",
+            "description": "Party of the sponsor, for partisan polls (DEM or REP)."
+          },
+          {
+            "name": "pollster_grade",
+            "type": "number",
+            "description": "FiveThirtyEight's pollster rating at the time, from 0.5 to 3.0 (higher is better); blank if unrated."
+          },
+          {
+            "name": "candidate",
+            "type": "string",
+            "description": "Candidate."
+          },
+          {
+            "name": "party",
+            "type": "string",
+            "description": "Candidate's party (DEM, REP, LIB, GRE, IND and others)."
+          },
+          {
+            "name": "pct",
+            "type": "number",
+            "description": "Share for the candidate, per cent."
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "Link to the poll release."
+          }
+        ]
+      }
+    },
+    {
+      "name": "approval-polls-2025",
+      "path": "data/approval-polls-2025.csv",
+      "title": "Polls of Donald Trump's approval in his second term, 20 January to 4 March 2025",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "question_id"
+        ],
+        "fields": [
+          {
+            "name": "poll_id",
+            "type": "integer",
+            "description": "FiveThirtyEight's poll identifier."
+          },
+          {
+            "name": "question_id",
+            "type": "integer",
+            "description": "FiveThirtyEight's question identifier."
+          },
+          {
+            "name": "president",
+            "type": "string",
+            "description": "President asked about."
+          },
+          {
+            "name": "pollster",
+            "type": "string",
+            "description": "Polling firm."
+          },
+          {
+            "name": "sponsors",
+            "type": "string",
+            "description": "Who paid for the poll, if anyone."
+          },
+          {
+            "name": "methodology",
+            "type": "string",
+            "description": "How the poll was conducted."
+          },
+          {
+            "name": "start_date",
+            "type": "date",
+            "description": "First day of fieldwork."
+          },
+          {
+            "name": "end_date",
+            "type": "date",
+            "description": "Last day of fieldwork."
+          },
+          {
+            "name": "sample_size",
+            "type": "integer",
+            "description": "Number of respondents."
+          },
+          {
+            "name": "population",
+            "type": "string",
+            "description": "Who was asked."
+          },
+          {
+            "name": "pollster_grade",
+            "type": "number",
+            "description": "FiveThirtyEight's pollster rating, 0.5 to 3.0."
+          },
+          {
+            "name": "approve",
+            "type": "number",
+            "description": "Share approving, per cent."
+          },
+          {
+            "name": "disapprove",
+            "type": "number",
+            "description": "Share disapproving, per cent."
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "Link to the poll release."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "approval",
+      "title": "Trump's first-term approval stayed near 40%, below his disapproval from February 2017 on",
+      "description": "Donald Trump's job approval and disapproval, FiveThirtyEight's daily average of all polls, per cent, 23 January 2017 to 20 January 2021.",
+      "resources": [
+        "trump-approval-2017-2021"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.group == 'all polls'"
+          },
+          {
+            "fold": [
+              "approve",
+              "disapprove"
+            ],
+            "as": [
+              "measure",
+              "value"
+            ]
+          },
+          {
+            "calculate": "datum.measure == 'approve' ? 'Approve' : 'Disapprove'",
+            "as": "Opinion"
+          },
+          {
+            "calculate": "toNumber(datum.value)",
+            "as": "pct"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "x": {
+            "field": "date",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 5
+            }
+          },
+          "y": {
+            "field": "pct",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                30,
+                65
+              ]
+            },
+            "axis": {
+              "title": "Share of Americans (%)"
+            }
+          },
+          "color": {
+            "field": "Opinion",
+            "type": "nominal",
+            "scale": {
+              "domain": [
+                "Approve",
+                "Disapprove"
+              ],
+              "range": [
+                "#16a34a",
+                "#dc2626"
+              ]
+            },
+            "title": null
+          },
+          "tooltip": [
+            {
+              "field": "date",
+              "type": "temporal",
+              "format": "%-d %b %Y",
+              "title": "Date"
+            },
+            {
+              "field": "Opinion"
+            },
+            {
+              "field": "pct",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "%"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
