@@ -1,7 +1,7 @@
 {
   "name": "polls-us-presidential",
   "title": "US Presidential Polls: Trump Approval and the 2020 and 2024 Elections (FiveThirtyEight Archive)",
-  "description": "Donald Trump's approval averaged 41% across his first term and was above his disapproval only in his first 11 days. FiveThirtyEight's daily approval average for 2017-2021, every 2020 and 2024 general-election poll it collected (nearly 8,000 polls, national and by state), and the approval polls of Trump's second term to March 2025, archived after ABC News closed FiveThirtyEight.",
+  "description": "Donald Trump's approval averaged 41% across his first term and was above his disapproval only until early February 2017. FiveThirtyEight's daily approval average for 2017-2021, every 2020 and 2024 general-election poll it collected (about 5,400 surveys plus daily tracking releases, national and by state), and the approval polls of Trump's second term to March 2025, archived after ABC News closed FiveThirtyEight.",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -156,9 +156,14 @@
             "description": "yes if the matchup was hypothetical, as flagged by FiveThirtyEight (e.g. before the nominees were known)."
           },
           {
+            "name": "tracking",
+            "type": "string",
+            "description": "yes if the row is one daily release of a rolling tracking poll (each release has its own poll_id); blank otherwise."
+          },
+          {
             "name": "internal",
             "type": "string",
-            "description": "yes if the poll was an internal campaign poll."
+            "description": "yes if the poll was an internal campaign poll, no if not; blank where FiveThirtyEight did not record it."
           },
           {
             "name": "partisan",
@@ -171,6 +176,11 @@
             "description": "FiveThirtyEight's pollster rating at the time, from 0.5 to 3.0 (higher is better); blank if unrated."
           },
           {
+            "name": "ranked_choice_round",
+            "type": "integer",
+            "description": "For ranked-choice states (Maine, Alaska), the round of reallocation the shares are from; blank otherwise."
+          },
+          {
             "name": "candidate",
             "type": "string",
             "description": "Candidate."
@@ -179,6 +189,11 @@
             "name": "party",
             "type": "string",
             "description": "Candidate's party (DEM, REP, LIB, GRE, IND and others)."
+          },
+          {
+            "name": "answer",
+            "type": "string",
+            "description": "The answer option as worded in FiveThirtyEight's file (usually the candidate's surname)."
           },
           {
             "name": "pct",
@@ -196,7 +211,7 @@
     {
       "name": "approval-polls-2025",
       "path": "data/approval-polls-2025.csv",
-      "title": "Polls of Donald Trump's approval in his second term, 20 January to 4 March 2025",
+      "title": "Polls of Donald Trump's approval in his second term, 19 January to 4 March 2025",
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "schema": {
@@ -281,7 +296,7 @@
   "views": [
     {
       "name": "approval",
-      "title": "Trump's first-term approval stayed near 40%, below his disapproval from February 2017 on",
+      "title": "Trump's first-term approval stayed near 40%, below his disapproval from early February 2017 on",
       "description": "Donald Trump's job approval and disapproval, FiveThirtyEight's daily average of all polls, per cent, 23 January 2017 to 20 January 2021.",
       "resources": [
         "trump-approval-2017-2021"

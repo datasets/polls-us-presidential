@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 A = ROOT / "archive"
+FLAG = {"true": "yes", "false": "no", "": ""}
 POP = {"lv": "likely voters", "rv": "registered voters", "a": "adults", "v": "voters", "": ""}
 
 
@@ -45,13 +46,13 @@ def main():
         seen.add(key)
         polls.append([r["cycle"], r["state"] or "National", r["poll_id"], r["question_id"], r["pollster"].strip(), r["sponsors"].strip(),
                       r["methodology"], iso(r["start_date"]), iso(r["end_date"]), r["sample_size"], POP[r["population"]],
-                      "yes" if r["hypothetical"] == "true" else "no", "yes" if r["internal"] == "true" else "no", r["partisan"],
-                      r["numeric_grade"], r["candidate_name"], r["party"], r["pct"], r["url"]])
+                      "yes" if r["hypothetical"] == "true" else "no", FLAG[r["tracking"].lower()], FLAG[r["internal"].lower()], r["partisan"],
+                      r["numeric_grade"], r["ranked_choice_round"], r["candidate_name"], r["party"], r["answer"], r["pct"], r["url"]])
     assert len(polls) > 34000, len(polls)
     polls.sort(key=lambda x: (x[0], x[8], int(x[2]), int(x[3])))
     write("general-election-polls.csv", ["cycle", "state", "poll_id", "question_id", "pollster", "sponsors", "methodology",
-          "start_date", "end_date", "sample_size", "population", "hypothetical", "internal", "partisan", "pollster_grade",
-          "candidate", "party", "pct", "url"], polls)
+          "start_date", "end_date", "sample_size", "population", "hypothetical", "tracking", "internal", "partisan", "pollster_grade",
+          "ranked_choice_round", "candidate", "party", "answer", "pct", "url"], polls)
 
     ap = []
     for r in csv.DictReader(open(A / "president_approval_polls-2025-03-06.csv", newline="")):
